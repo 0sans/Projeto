@@ -24,7 +24,7 @@ public class Station {
     public void sortBikes(int time){
         for(int i =0; i<occupied; i++){
             int minIdx = i;
-            for(int j = i+1; j<occupied-1; j++){
+            for(int j = i+1; j<occupied; j++){
                 if(bike[j].compareTo(bike[minIdx], time)>0)
                     minIdx=j;
             }

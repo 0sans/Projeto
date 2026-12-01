@@ -4,7 +4,7 @@
  */
 public class Gira {
     //CONSTANTES
-    private static final int DEFAULT_CAPACITY = 100;
+    private static final int DEFAULT_CAPACITY = 10;
     private static final int GROW_FACT0R = 2;
     //CONSTANTES
     //VARIAVEIS DE INSTANCIA
@@ -34,7 +34,7 @@ public class Gira {
         return sizeStation == station.length;
     }
     private void growStation(){
-        Station[] tmp = new Station[DEFAULT_CAPACITY*GROW_FACT0R];
+        Station[] tmp = new Station[station.length*GROW_FACT0R];
         for(int i = 0; i<station.length;i++){
             tmp[i] = station[i];
         }
@@ -115,8 +115,19 @@ public class Gira {
         }
         return i < sizeUser;
     }
-
+    private boolean isArrayUserFull(){
+        return sizeUser == user.length;
+    }
+    private void growUser(){
+        User[] tmp = new User[GROW_FACT0R*user.length];
+        for( int i = 0 ; i < sizeUser;i++) {
+            tmp[i] = user[i];
+        }
+        user = tmp;
+    }
     public void addUser(String userName , int balance){
+        if(isArrayUserFull())
+            growUser();
         user[sizeUser++] = new User(userName , balance);
     }
 
@@ -221,8 +232,10 @@ public class Gira {
         }
     }
     public int findMaxTrips(){
-        if(sizeUser>0)
+        if(sizeUser>0) {
+            sortUsers();
             return user[0].getNumTrips();
+        }
         else
             return 0;
     }
@@ -235,7 +248,6 @@ public class Gira {
         return currentUser;
     }
     public UserIterator sortedIterator(){
-        sortUsers();
         int size = userInTop();
         User[] aux = new User[size];
         for(int i =0; i<size;i++){

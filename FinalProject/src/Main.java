@@ -21,11 +21,11 @@ public class Main {
     private static final String MSG_EXIT = "Application exited.";
     private static final String MSG_INVALID_COMMAND = "Invalid command.";
     private static final String MSG_STATION_EXISTS = "Station %s already exists.%n";
-    private static final String MSG_STATION_INSTALL ="Station %s is available with %d docking stations.%n";
-    private static final String MSG_STATION_INVALID_CAPACITY ="Station %s cannot be created with %d docking stations.%n";
-    private static final String MSG_STATION_NOT_FOUND = "Station %s not found.";
+    private static final String MSG_STATION_INSTALL = "Station %s is available with %d docking stations.%n";
+    private static final String MSG_STATION_INVALID_CAPACITY = "Station %s cannot be created with %d docking stations.%n";
+    private static final String MSG_STATION_NOT_FOUND = "Station %s not found.%n";
     private static final String MSG_BIKE_EXISTS = "Bike %s already exists.%n";
-    private static final String MSG_NO_DOCKS = " Station %s does not have available docks.%n";
+    private static final String MSG_NO_DOCKS = "Station %s does not have available docks.%n";
     private static final String MSG_ADD_BIKE = "Station %s now has bike %s in one of its docking stations.%n";
     private static final String MSG_USER_ALREADY_REGISTERED = "User %s already registered.%n";
     private static final String MSG_USER_REGISTER = "User %s successfully registered with balance %.2f euros.%n";
@@ -37,6 +37,7 @@ public class Main {
     private static final String MSG_STATION_FULL = "Station %s is full.%n";
     private static final String MSG_BIKE_RETURNED = "Bike returned. Cost: %.2f euros.%n";
     private static final String MSG_NO_BIKES_STATION = "Station %s has no bikes.%n";
+    private static final String MSG_NO_BIKES_AVAILABLE= "No bike available.%n";
     private static final String MSG_BIKE_STATUS = "%s, %d%%.%n";
     private static final String MSG_STATION_STATUS = "%s: %d/%d docks occupied.%n";
     private static final String MSG_INVALID_AMOUNT = "Invalid amount %.2f euros.%n";
@@ -60,14 +61,14 @@ public class Main {
         String idBike = in.next();
         String nameStation = in.next();
         if(gira.hasBike(idBike))
-            System.out.printf(MSG_BIKE_EXISTS,idBike);
+            System.out.printf(MSG_BIKE_EXISTS, idBike);
         else if(!gira.hasStation(nameStation))
             System.out.printf(MSG_STATION_NOT_FOUND, nameStation);
         else if(gira.isStationFull(nameStation))
-            System.out.printf(MSG_NO_DOCKS,nameStation);
+            System.out.printf(MSG_NO_DOCKS, nameStation);
         else {
             gira.installBike(nameStation, idBike);
-            System.out.printf(MSG_ADD_BIKE, nameStation , idBike );
+            System.out.printf(MSG_ADD_BIKE, nameStation, idBike);
         }
     }
     private static void processRegister(Scanner in, Gira gira){
@@ -76,10 +77,10 @@ public class Main {
         if(gira.hasUser(nameUser))
             System.out.printf(MSG_USER_ALREADY_REGISTERED, nameUser);
         else {
-            if(balance<0)
+            if(balance < 0)
                 balance = 0;
             gira.addUser(nameUser, balance);
-            System.out.printf(MSG_USER_REGISTER,nameUser,balance /100.00);
+            System.out.printf(MSG_USER_REGISTER,nameUser, balance / 100.00);
         }
     }
     private static void processPickup(Scanner in, Gira gira){
@@ -87,17 +88,17 @@ public class Main {
         String nameStation = in.next();
         int timestamp = in.nextInt();
         if(!gira.hasUser(nameUser))//usuario nao existe
-            System.out.printf(MSG_USER_NOT_REGISTERED,nameUser);
+            System.out.printf(MSG_USER_NOT_REGISTERED, nameUser);
         else if(!gira.hasStation(nameStation))//estação não existe
             System.out.printf(MSG_STATION_NOT_FOUND, nameStation);
         else if(gira.isRiding(nameUser))//usuário ja na bicicleta
             System.out.printf(MSG_USER_ALREADY_RIDING, nameUser);
-        else if(gira.hasInsufficientBalance(nameUser) )// fazer boolean disso no user
+        else if(gira.hasInsufficientBalance(nameUser))// fazer boolean disso no user
             System.out.printf(MSG_INSUFFICIENT_BALANCE);
         else{
 
             if(!gira.canBePickUp(nameStation, timestamp))//boolean se a bicicleta pode ser levantada
-                System.out.printf(MSG_NO_BIKES_STATION, nameStation);
+                System.out.printf(MSG_NO_BIKES_AVAILABLE);
             else{
                 String bikeId = gira.getBestBikeId(nameStation, timestamp);
                 gira.pickUp(nameStation, nameUser, timestamp);
@@ -113,7 +114,7 @@ public class Main {
         String nameStation = in.next();
         int timestamp = in.nextInt();
         if(!gira.hasUser(nameUser))
-            System.out.printf(MSG_USER_NOT_REGISTERED,nameUser);
+            System.out.printf(MSG_USER_NOT_REGISTERED, nameUser);
         else if(!gira.hasStation(nameStation))
             System.out.printf(MSG_STATION_NOT_FOUND, nameStation);
         else if(!gira.isRiding(nameUser))
@@ -123,7 +124,7 @@ public class Main {
         else{
             double cost = gira.getCost(nameUser, timestamp);
             gira.returnBike(nameUser, nameStation, timestamp);
-            System.out.printf(MSG_BIKE_RETURNED,cost);
+            System.out.printf(MSG_BIKE_RETURNED, cost);
         }
 
     }
@@ -137,7 +138,7 @@ public class Main {
         else{
             int occupied = gira.getOccupiedDocks(nameStation);
             int capacity =  gira.getCapacity(nameStation);
-            System.out.printf(MSG_STATION_STATUS,nameStation, occupied,capacity);
+            System.out.printf(MSG_STATION_STATUS, nameStation, occupied,capacity);
             BikeIterator it = gira.getStation(nameStation).sortedIterator(timestamp);
             while(it.hasNext()){
                 Bike bike = it.next();
@@ -150,8 +151,8 @@ public class Main {
         int cost = in.nextInt();
         if(!gira.hasUser(nameUser))
             System.out.printf(MSG_USER_NOT_REGISTERED, nameUser);
-        else if(cost<= 0)
-            System.out.printf(MSG_INVALID_AMOUNT, cost/100.0);
+        else if(cost <= 0)
+            System.out.printf(MSG_INVALID_AMOUNT, cost / 100.0);
         else{
             gira.pay(nameUser, cost);
             double balance = gira.getBalanceEuro(nameUser);
@@ -161,13 +162,14 @@ public class Main {
     }
 
     private static void processTop(Gira gira){
-        if(gira.findMaxTrips()==0)
+        if(gira.findMaxTrips() == 0)
             System.out.printf(MSG_NO_TRIPS);
         else{
             UserIterator it = gira.sortedIterator();
             while(it.hasNext()){
                 User user =it.next();
-                System.out.printf(MSG_TOP,user.getUserName(),user.getNumTrips(),user.getTotalTime());
+                System.out.printf(MSG_TOP, user.getUserName(), user.getNumTrips(),
+                         user.getTotalTime());
             }
         }
     }
@@ -189,7 +191,10 @@ public class Main {
                 case CMD_PAY -> processPay(in, gira);
                 case CMD_TOP -> processTop(gira);
                 case CMD_EXIT -> processExit();
-                default -> System.out.println(MSG_INVALID_COMMAND);
+                default -> {
+                    System.out.println(MSG_INVALID_COMMAND);
+                    in.nextLine();
+                }
             }
         }while(!option.equals(CMD_EXIT));
     }

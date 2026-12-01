@@ -9,6 +9,8 @@ public class Station {
     private int occupied;
     private Bike[] bike;
 
+    //vetor: organizar, atualizar a bateria pelo tempo, adicionar bike
+
     public Station(String nameStation, int capacity){
         this.nameStation = nameStation;
         this.capacity = capacity;

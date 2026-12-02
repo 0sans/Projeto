@@ -91,6 +91,14 @@ public class Gira {
         }
         bike = tmp;
     }
+    public void installBike(String stationName, String bikeId){;
+        if (isFullBikes())
+            growBikes();
+        bike[sizeBike] = new Bike(bikeId, timestamp);
+        searchStation(stationName).addBike(bike[sizeBike]);
+        sizeBike++;
+    }
+    //METODOS DE PESQUISA BIKE
     public boolean hasBike(String currentBikeId){
         int i = 0;
         while(i<sizeBike && !currentBikeId.equals(bike[i].getBikeId())){
@@ -99,14 +107,6 @@ public class Gira {
         return i<sizeBike;
     }
 
-    public void installBike(String stationName, String bikeId){;
-        if (isFullBikes())
-            growBikes();
-        bike[sizeBike] = new Bike(bikeId, timestamp);
-        searchStation(stationName).addBike(bike[sizeBike]);
-        sizeBike++;
-
-    }
 
     public boolean hasUser (String currentUser){
         int i = 0;

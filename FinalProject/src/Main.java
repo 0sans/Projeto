@@ -7,6 +7,9 @@
 import java.util.Scanner;
 public class Main {
 
+    private static final int ONE = 1;
+    private static final double HUNDRED_ONE_DECIMAL = 100.0;
+
     //COMMANDS
     private static final String CMD_EXIT = "exit";
     private static final String CMD_INSTALL = "install";
@@ -50,7 +53,7 @@ public class Main {
         int capacity = in.nextInt();
         if(gira.hasStation(nameStation))
             System.out.printf(MSG_STATION_EXISTS, nameStation);
-        else if( capacity < 1)
+        else if( capacity < ONE)
             System.out.printf(MSG_STATION_INVALID_CAPACITY,nameStation, capacity);
         else{
             gira.installStation(nameStation , capacity);
@@ -80,7 +83,7 @@ public class Main {
             if(balance < 0)
                 balance = 0;
             gira.addUser(nameUser, balance);
-            System.out.printf(MSG_USER_REGISTER,nameUser, balance / 100.00);
+            System.out.printf(MSG_USER_REGISTER,nameUser, balance / HUNDRED_ONE_DECIMAL);
         }
     }
     private static void processPickup(Scanner in, Gira gira){
@@ -152,7 +155,7 @@ public class Main {
         if(!gira.hasUser(nameUser))
             System.out.printf(MSG_USER_NOT_REGISTERED, nameUser);
         else if(cost <= 0)
-            System.out.printf(MSG_INVALID_AMOUNT, cost / 100.0);
+            System.out.printf(MSG_INVALID_AMOUNT, cost / HUNDRED_ONE_DECIMAL);
         else{
             gira.pay(nameUser, cost);
             double balance = gira.getBalanceEuro(nameUser);
